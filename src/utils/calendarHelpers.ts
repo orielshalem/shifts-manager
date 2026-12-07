@@ -16,7 +16,7 @@ function getNextDayStr(dateStr) {
   return `${nextDay.getFullYear()}-${pad(nextDay.getMonth() + 1)}-${pad(nextDay.getDate())}`;
 }
 
-export function getGoogleCalendarUrl(shift, calc = {}) {
+export function getGoogleCalendarUrl(shift, calc: Record<string, number | undefined> = {}) {
   if (!shift?.date || !shift?.startTime || !shift?.endTime) return '';
 
   const isOvernight = shift.endTime <= shift.startTime;
@@ -55,7 +55,7 @@ export function getGoogleCalendarUrl(shift, calc = {}) {
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-export function getOutlookCalendarUrl(shift, calc = {}) {
+export function getOutlookCalendarUrl(shift, calc: Record<string, number | undefined> = {}) {
   if (!shift?.date || !shift?.startTime || !shift?.endTime) return '';
 
   const isOvernight = shift.endTime <= shift.startTime;
@@ -83,7 +83,7 @@ export function getOutlookCalendarUrl(shift, calc = {}) {
   return `https://outlook.live.com/calendar/0/deeplink/compose?${params.toString()}`;
 }
 
-export function openDirectAppleCalendar(shift, calc = {}) {
+export function openDirectAppleCalendar(shift, calc: Record<string, number | undefined> = {}) {
   if (!shift?.date || !shift?.startTime || !shift?.endTime) return;
 
   const isOvernight = shift.endTime <= shift.startTime;
