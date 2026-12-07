@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[dir="rtl"] body {
+    font-family: 'Heebo', 'Assistant', 'Rubik', 'Noto Sans Hebrew', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    letter-spacing: normal;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Isolate LTR text/numbers/times */
+  .ltr-isolate {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+}
